@@ -1,4 +1,5 @@
-```{
+```
+{
   "properties_snapshot": {
     "workflow_id": "test_maestro_workflow_example",
     "create_time": 1719522178587,
