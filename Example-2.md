@@ -1,8 +1,6 @@
 Add time based scheduling
 
 ```
-
-
 {
   "properties": {
     "run_strategy": "sequential"
