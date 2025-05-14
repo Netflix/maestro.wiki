@@ -2,6 +2,7 @@ Add step dependencies to the job in the workflow
 ```
 {
   "properties": {
+    "owner": "tester",
     "run_strategy": "sequential"
   },
   "workflow": {
@@ -18,6 +19,10 @@ Add step dependencies to the job in the workflow
         "value": "table_foo",
         "type": "STRING"
       },
+      "TARGET_TABLE": {
+        "value": "table_bar",
+        "type": "STRING"
+      },      
       "my_query": {
         "value": "INSERT OVERWRITE TABLE ${TARGET_TABLE} SELECT USER_ID, DATE_INT, SUM(watch_time) FROM ${SOURCE_TABLE} WHERE is_active=true AND DATE_INT > DATE_MINUS_7 group by USER_ID, DATE_INT;",
         "type": "STRING"
