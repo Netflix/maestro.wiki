@@ -2,6 +2,7 @@ Add signal output in the step of the workflow
 ```
 {
   "properties": {
+    "owner": "tester",
     "run_strategy": "sequential"
   },
   "workflow": {
@@ -18,6 +19,10 @@ Add signal output in the step of the workflow
         "value": "table_foo",
         "type": "STRING"
       },
+      "TARGET_TABLE": {
+        "value": "table_bar",
+        "type": "STRING"
+      },            
       "my_query": {
         "value": "INSERT OVERWRITE TABLE ${TARGET_TABLE} SELECT USER_ID, DATE_INT, SUM(watch_time) FROM ${SOURCE_TABLE} WHERE is_active=true AND DATE_INT > DATE_MINUS_7 group by USER_ID, DATE_INT;",
         "type": "STRING"
@@ -77,7 +82,7 @@ Add signal output in the step of the workflow
           ],
           "signal_outputs": [
             {
-              "name":  "dummy/test/signal1",
+              "name":  "test_signal1",
               "params": {
                 "type": {
                   "value": "TABLE_UPDATE",
@@ -95,4 +100,5 @@ Add signal output in the step of the workflow
     ]
   }
 }
+
 ```
