@@ -2,6 +2,7 @@ First, create a workflow to run a query
 ```
 {
   "properties": {
+    "owner": "tester",
     "run_strategy": "sequential"
   },
   "workflow": {
