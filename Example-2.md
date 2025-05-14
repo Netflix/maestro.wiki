@@ -3,6 +3,7 @@ Add time based scheduling
 ```
 {
   "properties": {
+    "owner": "tester",
     "run_strategy": "sequential"
   },
   "workflow": {
@@ -28,6 +29,10 @@ Add time based scheduling
     "params": {
       "SOURCE_TABLE": {
         "value": "table_foo",
+        "type": "STRING"
+      },
+      "TARGET_TABLE": {
+        "value": "table_bar",
         "type": "STRING"
       },
       "my_query": {
