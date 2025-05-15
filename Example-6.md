@@ -1,6 +1,10 @@
 Add a backfill workflow using Maestro foreach feature
 ```
 {
+  "properties": {
+    "owner": "tester",
+    "run_strategy": "sequential"
+  },
   "workflow": {
     "id": "backfill.demo.pipeline",
     "params": {
@@ -9,15 +13,14 @@ Add a backfill workflow using Maestro foreach feature
         "type": "LONG"
       },
       "TO_DATE": {
-        "value": 20240913,
+        "value": 20240110,
         "type": "LONG"
       }
     },
     "steps": [
       {
-        "step": {
+        "foreach": {
           "id": "backfill.job",
-          "type": "ForEach",
           "params": {
             "loop_params": {
               "value": {
@@ -32,12 +35,15 @@ Add a backfill workflow using Maestro foreach feature
           "concurrency": 100,
           "steps": [
             {
-              "step": {
+              "subworkflow": {
                 "id": "backfill.workflow",
-                "type": "Subworkflow",
                 "params": {
                   "subworkflow_id": {
                     "value": "demo.pipeline",
+                    "type": "STRING"
+                  },
+                  "TARGET_RUN_DATE": {
+                    "value": "${date}",
                     "type": "STRING"
                   }
                 }
